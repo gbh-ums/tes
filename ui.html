@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G.A.B.A.H - VIP PREMIUM MONITOR ENGINE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Teko:wght@500;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & LUXURY BLACK GOLD THEME --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: radial-gradient(circle at center, #1f1435 0%, #0a0615 100%);
+            color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px; /* Biar gak nempel batas layar di HP */
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- BACKGROUND ANIMATION: EMAS & UNGU FLOATING (EFEK PREMIUM) --- */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: #ffd700;
+            filter: blur(140px);
+            opacity: 0.12;
+            z-index: 0;
+            animation: floatGold 8s infinite alternate ease-in-out;
+        }
+        body::after {
+            background: #9400d3;
+            right: 5%;
+            bottom: 5%;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatGold {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -30px) scale(1.15); }
+        }
+
+        /* --- CONTAINER UTAMA (RESPONSIF & GLASS CASINO) --- */
+        .container {
+            background: linear-gradient(135deg, rgba(25, 15, 45, 0.85) 0%, rgba(10, 5, 20, 0.95) 100%);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px 20px;
+            width: 100%;
+            max-width: 440px; /* Lebar maksimal di PC */
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.15), inset 0 0 15px rgba(255, 215, 0, 0.05);
+            border: 2px solid #ffd700; /* Bingkai Emas Khas Judol */
+            z-index: 1;
+            position: relative;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* --- HEADER JUDOL STYLE (CINZEL METALLIC GOLD) --- */
+        h2 {
+            font-family: 'Cinzel', serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffffff 0%, #ffe875 50%, #f7b600 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            font-size: 26px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            filter: drop-shadow(0px 2px 5px rgba(247, 182, 0, 0.6));
+        }
+        .subtitle {
+            text-align: center;
+            font-family: 'Teko', sans-serif;
+            color: #ad8aff;
+            font-size: 18px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        /* --- FORM INPUT STYLING --- */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: #ffe875;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ffe875;
+            opacity: 0.5;
+        }
+        input[type="email"] {
+            width: 100%;
+            padding: 14px 14px 14px 42px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 16px;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+        input[type="email"]:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+            background: #000;
+        }
+
+        /* --- BUTTON TOMBOL DEPOSIT / WD GLOWING --- */
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Teko', sans-serif;
+            font-weight: bold;
+            font-size: 24px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            background: linear-gradient(180deg, #ffe047 0%, #fca300 100%);
+            color: #110022;
+            box-shadow: 0 5px 20px rgba(252, 163, 0, 0.4);
+            text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+        }
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 25px rgba(252, 163, 0, 0.7);
+            background: linear-gradient(180deg, #fff07c 0%, #ffb700 100%);
+        }
+        button:active { transform: scale(0.99); }
+
+        /* --- STATUS LOG TEXT --- */
+        #statusText {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- JACKPOT ENGINE CARD (DASHBOARD) --- */
+        .device-card {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            display: none;
+            animation: jackpotOpen 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+        }
+
+        @keyframes jackpotOpen {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed rgba(255, 215, 0, 0.2);
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        /* --- BADGE STATUS RUNNING JACKPOT --- */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-family: 'Teko', sans-serif;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .online { 
+            background: #00ff66; 
+            color: #000; 
+            box-shadow: 0 0 15px #00ff66;
+            animation: glowGreen 1s infinite alternate;
+        }
+        .offline { 
+            background: #ff2a2a; 
+            color: #fff; 
+            box-shadow: 0 0 15px #ff2a2a;
+        }
+
+        @keyframes glowGreen {
+            0% { box-shadow: 0 0 5px #00ff66; }
+            100% { box-shadow: 0 0 20px #00ff66; }
+        }
+
+        /* --- DATA ITEM & SLOT REEL FLASH ANIMATION --- */
+        .data-item {
+            margin: 15px 0;
+            background: linear-gradient(90deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .data-label {
+            color: #ccc;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .data-label i { color: #fca300; }
+        
+        /* Angka besar tebal bergaya LCD mesin slot */
+        .data-val {
+            font-weight: bold;
+            font-family: 'Teko', sans-serif;
+            font-size: 28px;
+            color: #fff;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        /* Efek Ledakan Angka Berputar (Slot Gacor Flash) */
+        .slot-gacor-flash {
+            animation: slotPop 0.3s ease-out;
+        }
+        @keyframes slotPop {
+            0% { transform: scale(1); color: #fff; text-shadow: 0 0 25px #ffd700; }
+            50% { transform: scale(1.25); color: #ffd700; }
+            100% { transform: scale(1); }
+        }
+
+        /* ========================================================
+           MEDIA QUERIES (SISTEM RESPONSIF HP / MOBILE SCREEN) 
+        ======================================================== */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px 15px;
+                border-radius: 16px;
+            }
+            h2 {
+                font-size: 22px; /* Ukuran teks judul mengecil di HP */
+            }
+            .subtitle {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+            input[type="email"] {
+                padding: 12px 12px 12px 38px;
+                font-size: 15px; /* Form menciut pas jempol HP */
+            }
+            button {
+                padding: 12px;
+                font-size: 22px;
+            }
+            .data-val {
+                font-size: 24px; /* Angka indikator menyesuaikan lebar layar hp */
+            }
+            .data-item {
+                padding: 10px 12px;
+                margin: 12px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2><i class="fa-solid fa-crown" style="color: #ffd700;"></i> G.A.B.A.H</h2>
+    <div class="subtitle">TORR MONITORRR KETUA</div>
+    
+    <div class="form-group">
+        <label for="userEmailInput">LOGIN AKUN GACORMU KANG)</label>
+        <div class="input-wrapper">
+            <input type="email" id="userEmailInput" placeholder="Masukkan ID Akun..." value="abcd@gmail.com">
+            <i class="fa-solid fa-user-gear"></i>
+        </div>
+    </div>
+
+    <button id="btnHubungkan"><i class="fa-solid fa-bolt"></i> LOGIN SEK SU</button>
+
+    <div id="statusText"></div>
+
+    <div class="device-card" id="deviceCard">
+        <div class="card-header">
+            <span style="font-weight: bold; font-size: 14px; word-break: break-all; color:#ffd700;" id="dispUserEmail">email@user.com</span>
+            <span class="status-badge offline" id="dispStatus">OFFLINE</span>
+        </div>
+        
+        <div class="data-item">
+            <div class="data-label"><i class="fa-solid fa-clock"></i> <span>DURASI AKTIF</span></div>
+            <span class="data-val" id="dispDurasi" style="color: #ffaa00;">00:00:00</span>
+        </div>
+        <div class="data-item">
+            <div class="data-label"><i class="fa-solid fa-fill-drip"></i> <span>KELEMBABAN</span></div>
+            <span class="data-val" id="dispKelembaban" style="color: #00ff66;">0 %</span>
+        </div>
+        <div class="data-item">
+            <div class="data-label"><i class="fa-solid fa-coins"></i> <span>TOTAL TURNOVER</span></div>
+            <span class="data-val" id="dispCounter" style="color: #fffb00;">0</span>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyB6HETQvxf6jZ4d48BxvOFtFU0fuTXZN_I",
+        authDomain: "gabah-cc201.firebaseapp.com",
+        projectId: "gabah-cc201",
+        storageBucket: "gabah-cc201.appspot.com",
+        messagingSenderId: "1095905144368",
+        appId: "1:1095905144368:web:80c85c2901dbd6f1bfd0be"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let unsubscribe = null;
+    let lastCounter = -1;
+    let lastKelembaban = -1;
+    let lastDurasi = "";
+    let lastActiveTime = 0;
+    let timerCekStatus = null;
+
+    function triggerSlotFlash(element) {
+        element.classList.remove('slot-gacor-flash');
+        void element.offsetWidth; 
+        element.classList.add('slot-gacor-flash');
+    }
+
+    document.getElementById('btnHubungkan').addEventListener('click', () => {
+        const emailUser = document.getElementById('userEmailInput').value.trim();
+        const statusText = document.getElementById('statusText');
+        const deviceCard = document.getElementById('deviceCard');
+
+        if (!emailUser) {
+            statusText.style.color = "#ff2a2a";
+            statusText.innerText = "⚠️ AMBIL ID AKUN TERLEBIH DAHULU!";
+            return;
+        }
+
+        if (unsubscribe) unsubscribe();
+        if (timerCekStatus) clearInterval(timerCekStatus);
+
+        statusText.style.color = "#ffe875";
+        statusText.innerText = "🎰 MEMBUKA LINK ALTERNATIF ENGINE...";
+
+        unsubscribe = onSnapshot(doc(db, "pantauan_sensor", emailUser), (docSnap) => {
+            if (docSnap.exists()) {
+                statusText.innerText = "🔥 ENGINE GACOR CONNECTED!";
+                statusText.style.color = "#00ff66";
+                deviceCard.style.display = "block";
+
+                const data = docSnap.data();
+                const currentCounter = data.counter ? parseInt(data.counter) : 0;
+                const kelembabanSore = data.kelembaban ? data.kelembaban : 0;
+                const durasiSore = data.durasi_aktif ? data.durasi_aktif : "00:00:00";
+                
+                document.getElementById('dispUserEmail').innerText = emailUser;
+
+                const elCounter = document.getElementById('dispCounter');
+                const elKelembaban = document.getElementById('dispKelembaban');
+                const elDurasi = document.getElementById('dispDurasi');
+
+                if (currentCounter !== lastCounter) {
+                    elCounter.innerText = currentCounter;
+                    triggerSlotFlash(elCounter);
+                    lastCounter = currentCounter;
+                    lastActiveTime = new Date().getTime(); 
+                    
+                    document.getElementById('dispStatus').innerText = "LIVE RUNNING";
+                    document.getElementById('dispStatus').className = "status-badge online";
+                }
+
+                if (kelembabanSore !== lastKelembaban) {
+                    elKelembaban.innerText = kelembabanSore + " %";
+                    triggerSlotFlash(elKelembaban);
+                    lastKelembaban = kelembabanSore;
+                }
+
+                if (durasiSore !== lastDurasi) {
+                    elDurasi.innerText = durasiSore;
+                    triggerSlotFlash(elDurasi);
+                    lastDurasi = durasiSore;
+                }
+
+            } else {
+                statusText.style.color = "#ff2a2a";
+                statusText.innerText = `❌ AKUN ID "${emailUser}" RUNGKAD / BELUM REGISTER.`;
+                deviceCard.style.display = "none";
+            }
+        }, (error) => {
+            statusText.style.color = "#ff2a2a";
+            statusText.innerText = "Error: " + error.message;
+        });
+
+        timerCekStatus = setInterval(() => {
+            if (lastActiveTime > 0) {
+                const sekarang = new Date().getTime();
+                if (sekarang - lastActiveTime > 5000) {
+                    document.getElementById('dispStatus').innerText = "MAINTENANCE";
+                    document.getElementById('dispStatus').className = "status-badge offline";
+                }
+            }
+        }, 1000);
+    });
+</script>
+
+</body>
+</html>
